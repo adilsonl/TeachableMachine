@@ -1,20 +1,21 @@
 body {
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    background-color: #f4f4f9;
-    padding: 20px;
+    background-color: #121212; /* Fundo escuro */
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 .container {
-    text-align: center;
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background: #1e1e1e;
+    max-width: 900px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide em duas colunas */
+    gap: 30px;
+    padding: 30px;
 }
+
+
 
 button {
     padding: 10px 20px;
@@ -62,3 +63,115 @@ button:hover {
     border-color: #4CAF50;
     outline: none;
 }
+
+/* Container de cada label e sua barra */
+.prediction-row {
+    margin-bottom: 15px;
+    text-align: left;
+    width: 100%;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.label-text {
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+    font-weight: bold;
+}
+
+/* A "calha" da barra */
+.bar-container {
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    height: 12px;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* A parte que enche */
+.bar-fill {
+    background-color: #4CAF50;
+    height: 100%;
+    width: 0%; /* Começa em 0 */
+    transition: width 0.1s ease; /* Animação suave */
+}
+
+/* Layout Principal */
+.main-layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #121212;
+    color: white;
+}
+
+.container {
+    flex: 1;
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* Coluna de Histórico */
+.history-container {
+    width: 350px;
+    background: #1e1e1e;
+    border-radius: 15px;
+    padding: 20px;
+    border-left: 3px solid #4CAF50;
+}
+
+#event-log {
+    height: 500px;
+    overflow-y: auto; /* Scroll para muitos eventos */
+    display: flex;
+    flex-direction: column-reverse; /* Novos eventos no topo */
+    gap: 10px;
+}
+
+.event-card {
+    background: #2a2a2a;
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 4px solid #00e676;
+    animation: fadeIn 0.3s ease;
+}
+
+.event-time {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.history-actions button {
+    padding: 5px 10px;
+    font-size: 16px;
+    margin-left: 5px;
+    background-color: #333;
+    border: 1px solid #444;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.history-actions button:hover {
+    background-color: #444;
+    border-color: #00e676;
+}
+
