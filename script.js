@@ -1,16 +1,32 @@
-const URL = "https://teachablemachine.withgoogle.com/models/ogoYhY2gn/";
-
 let model, webcam, labelContainer, maxPredictions;
-let isRunning = false; // Variável de controle do loop
-let animationId; // Para cancelar o frame de animação
+let isRunning = false;
+let animationId;
 
 async function init() {
-    if (isRunning) return; // Evita iniciar múltiplos processos
+    // 1. Pega a URL do input
+    const userURL = document.getElementById("model-url").value;
 
-    const modelURL = URL + "model.json";
-    const metadataURL = URL + "metadata.json";
+    if (!userURL.startsWith("https://")) {
+        alert("Por favor, insira uma URL válida do Teachable Machine.");
+        return;
+    }
 
-    model = await tmImage.load(modelURL, metadataURL);
+    if (isRunning) return;
+
+    // Garante que a URL termine com barra
+    const finalURL = userURL.endsWith("/") ? userURL : userURL + "/";
+
+    const modelURL = finalURL + "model.json";
+    const metadataURL = finalURL + "metadata.json";
+
+    try {
+        // Tenta carregar o modelo (exibe erro se a URL for inválida)
+        model = await tmImage.load(modelURL, metadataURL);
+    } catch (e) {
+        alert("Erro ao carregar o modelo. Verifique se a URL está correta e se o modelo foi publicado.");
+        return;
+    }
+
     maxPredictions = model.getTotalClasses();
 
     const flip = true;
@@ -21,8 +37,7 @@ async function init() {
     isRunning = true;
     animationId = window.requestAnimationFrame(loop);
 
-    // Gerenciamento de interface
-    document.getElementById("webcam-container").innerHTML = ""; // Limpa antes de adicionar
+    document.getElementById("webcam-container").innerHTML = "";
     document.getElementById("webcam-container").appendChild(webcam.canvas);
     
     labelContainer = document.getElementById("label-container");
@@ -31,14 +46,13 @@ async function init() {
         labelContainer.appendChild(document.createElement("div"));
     }
 
-    // Alterna os botões
     document.getElementById("start-btn").disabled = true;
     document.getElementById("stop-btn").disabled = false;
+    document.getElementById("model-url").disabled = true; // Trava o input enquanto roda
 }
 
 async function loop() {
-    if (!isRunning) return; // Se for falso, para o loop aqui
-
+    if (!isRunning) return;
     webcam.update();
     await predict();
     animationId = window.requestAnimationFrame(loop);
@@ -53,16 +67,14 @@ async function predict() {
     }
 }
 
-// Função para parar tudo
 function stop() {
-    isRunning = false; // Para o loop
+    isRunning = false;
     if (webcam) {
-        webcam.stop(); // Desliga a câmera (luzinha do PC apaga)
+        webcam.stop();
     }
-    window.cancelAnimationFrame(animationId); // Interrompe a renderização
+    window.cancelAnimationFrame(animationId);
 
-    // Reseta a interface
     document.getElementById("start-btn").disabled = false;
     document.getElementById("stop-btn").disabled = true;
-    console.log("Modelo parado.");
+    document.getElementById("model-url").disabled = false; // Libera o input de novo
 }

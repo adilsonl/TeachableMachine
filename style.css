@@ -45,3 +45,20 @@ button:hover {
 #label-container div {
     margin-bottom: 5px;
 }
+
+.model-setup {
+    margin-bottom: 20px;
+}
+
+#model-url {
+    width: 80%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+#model-url:focus {
+    border-color: #4CAF50;
+    outline: none;
+}

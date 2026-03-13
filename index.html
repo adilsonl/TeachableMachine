@@ -3,13 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teachable Machine Image Model</title>
+    <title>Dynamic Teachable Machine</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
-        <h1>Teachable Machine Image Model</h1>
+        <h1>Predição Dinâmica</h1>
+        <h4>Use a webcam para fazer predições em tempo real com um modelo do Teachable Machine</h4>
+        <div class="model-setup">
+            <input type="text" id="model-url" placeholder="Cole a URL do modelo aqui..." 
+                   value="https://teachablemachine.withgoogle.com/models/ogoYhY2gn/">
+            <p><small>Certifique-se de que a URL termina com "/"</small></p>
+        </div>
+
         <div class="controls">
             <button type="button" id="start-btn" onclick="init()">Iniciar</button>
             <button type="button" id="stop-btn" onclick="stop()" style="background-color: #f44336;" disabled>Parar</button>
