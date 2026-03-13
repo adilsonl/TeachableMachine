@@ -10,7 +10,10 @@
 
     <div class="container">
         <h1>Teachable Machine Image Model</h1>
-        <button type="button" id="start-btn" onclick="init()">Start</button>
+        <div class="controls">
+            <button type="button" id="start-btn" onclick="init()">Iniciar</button>
+            <button type="button" id="stop-btn" onclick="stop()" style="background-color: #f44336;" disabled>Parar</button>
+        </div>
         
         <div id="webcam-container"></div>
         <div id="label-container"></div>
@@ -18,7 +21,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
-    
     <script src="script.js"></script>
 </body>
 </html>
