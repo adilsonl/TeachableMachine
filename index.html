@@ -8,35 +8,50 @@
 </head>
 <body>
 
-    <div class="container">
-        <h1>Predição Dinâmica</h1>
-        <h4>Use a webcam para fazer predições em tempo real com um modelo do Teachable Machine</h4>
-        <div class="model-setup">
-            <input type="text" id="model-url" placeholder="Cole a URL do modelo aqui..." 
-                   value="https://teachablemachine.withgoogle.com/models/ogoYhY2gn/">
-            <p><small>Certifique-se de que a URL termina com "/"</small></p>
-        </div>
-
-        <div class="controls">
-            <button type="button" id="start-btn" onclick="init()">Iniciar</button>
-            <button type="button" id="stop-btn" onclick="stop()" style="background-color: #f44336;" disabled>Parar</button>
-        </div>
+    <div class="dashboard-wrapper">
         
-        <div id="webcam-container"></div>
-        <div id="label-container"></div>
-    </div>
+        <header class="config-section">
+            <div class="container">
+                <h1>Predição Dinâmica</h1>
+                <h4>Use a webcam para fazer predições em tempo real com um modelo do Teachable Machine</h4>
+                
+                <div class="model-setup">
+                    <input type="text" id="model-url" placeholder="Cole a URL do modelo aqui..." 
+                           value="https://teachablemachine.withgoogle.com/models/ogoYhY2gn/">
+                    <p><small>Certifique-se de que a URL termina com "/"</small></p>
+                </div>
 
-   <div class="history-container">
-    <div class="history-header">
-        <h2>Histórico de Eventos</h2>
-        <div class="history-actions">
-            <button onclick="downloadLog()" title="Baixar Log">💾</button>
-            <button onclick="clearLog()" title="Limpar Tudo" style="background-color: #555;">🗑️</button>
-        </div>
+                <div class="controls">
+                    <button type="button" id="start-btn" onclick="init()">Iniciar</button>
+                    <button type="button" id="stop-btn" onclick="stop()" style="background-color: #f44336;" disabled>Parar</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="monitor-section">
+            <div class="monitor-grid">
+                <div id="webcam-container">
+                    </div>
+                <div id="label-container">
+                    </div>
+            </div>
+        </main>
+
+        <footer class="history-section">
+            <div class="history-container">
+                <div class="history-header">
+                    <h2>Histórico de Eventos</h2>
+                    <div class="history-actions">
+                        <button onclick="downloadLog()" title="Baixar Log">💾 Exportar TXT</button>
+                        <button onclick="clearLog()" title="Limpar Tudo" style="background-color: #555;">🗑️ Limpar</button>
+                    </div>
+                </div>
+                <div id="event-log">
+                    </div>
+            </div>
+        </footer>
+
     </div>
-    <div id="event-log">
-        </div>
-</div>
 
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
