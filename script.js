@@ -29,9 +29,20 @@ async function init() {
 
     maxPredictions = model.getTotalClasses();
 
-    const flip = true;
+    // Detecta se é dispositivo móvel para ajustar a câmera
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    const flip = !isMobile; // Espelha no desktop, mas geralmente não espelhamos a câmera traseira do mobile
+
     webcam = new tmImage.Webcam(200, 200, flip);
-    await webcam.setup();
+    
+    // Tenta usar a câmera traseira ('environment') no mobile e a frontal ('user') no desktop
+    await webcam.setup({ facingMode: isMobile ? "environment" : "user" }); 
+    
+    // Necessário para funcionar no iOS (Safari) sem abrir o player em tela cheia
+    if (webcam.webcam) {
+        webcam.webcam.setAttribute("playsinline", true);
+    }
+    
     await webcam.play();
     
     isRunning = true;
